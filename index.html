@@ -122,8 +122,19 @@
     .card:hover { border-color: rgba(212,175,55,.45); }
 
     /* Imágenes: skeleton + blur-up (LQIP) con lazysizes */
-    .img-wrap { position: relative; overflow: hidden; background: linear-gradient(110deg, #1a120c 30%, #2a1c12 50%, #1a120c 70%); background-size: 200% 100%; animation: shimmer 2.2s linear infinite; }
-    .img-wrap.loaded { animation: none; background: radial-gradient(circle at 50% 40%, #2a1c12, #120b07 75%); }
+    /* Recuadro de la foto: panel redondeado champagne donde la botella "flota".
+       mix-blend-mode: multiply hace desaparecer el blanco de las fotos y las integra al fondo. */
+    .img-wrap {
+      position: relative; overflow: hidden; margin: 10px 10px 0; border-radius: 18px;
+      background: linear-gradient(110deg, #efe3c6 30%, #fbf3de 50%, #efe3c6 70%); background-size: 200% 100%;
+      animation: shimmer 2.2s linear infinite;
+    }
+    .img-wrap.loaded {
+      animation: none;
+      background: radial-gradient(ellipse at 50% 30%, #fffaf0 0%, #f6ead0 55%, #e6d2a2 100%);
+      box-shadow: inset 0 -26px 40px -24px rgba(138,106,28,.45), inset 0 0 0 1px rgba(255,255,255,.35);
+    }
+    .img-wrap img { mix-blend-mode: multiply; position: relative; z-index: 1; }
     img.lazyload, img.lazyloading { opacity: .0; filter: blur(14px); transform: scale(1.04); }
     img.lazyloaded { opacity: 1; filter: blur(0); transform: scale(1); transition: opacity .6s ease, filter .7s ease, transform .7s ease; }
 
@@ -664,9 +675,9 @@
 
         card.innerHTML = `
           <div>
-            <div class="img-wrap w-full h-48 sm:h-64 flex items-center justify-center relative p-3">
+            <div class="img-wrap h-48 sm:h-64 flex items-center justify-center relative p-3">
               ${genero ? `<span class="absolute top-3 left-3 z-10 bg-black/60 backdrop-blur-md border border-silver-500/25 text-silver-300 text-[9px] px-2.5 py-1 rounded-full uppercase tracking-[0.2em]">${genero}</span>` : ''}
-              <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
+              
               <img ${imgAttrs} data-orig="${orig}" alt="${nombre}" width="600" height="600" decoding="async"
                    class="${first ? '' : 'lazyload'} object-contain w-full h-full drop-shadow-[0_18px_22px_rgba(0,0,0,.65)]"
                    onerror="imgFallback(this)" ${first ? 'onload="imgLoaded(this); this.classList.add(\'lazyloaded\')"' : ''}>
